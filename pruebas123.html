@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Variaciones Hero — Local Ranking</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="assets/fonts/bootstrap-icons.css" />
+	<style>
+		*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+		body{font-family:'Manrope',sans-serif;background:#111;color:#fff}
+		h1,h2,h3,h4,h5{font-family:'Bricolage Grotesque',sans-serif}
+		a{text-decoration:none;color:inherit}
+		img{max-width:100%}
+
+		.var-nav{position:fixed;top:0;left:0;right:0;z-index:999;background:#000;padding:14px 30px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:0 4px 20px rgba(0,0,0,.5)}
+		.var-nav a{color:#fff;font-size:13px;font-weight:600;padding:6px 14px;border:1px solid rgba(255,255,255,.2);border-radius:50px;transition:all .2s}
+		.var-nav a:hover,.var-nav a.active{background:#FF7F49;border-color:#FF7F49}
+		.var-nav span{color:#FF7F49;font-weight:800;font-size:14px;margin-right:10px;font-family:'Bricolage Grotesque'}
+
+		.hero-section{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.05)}
+		.hero-section:first-of-type{margin-top:58px}
+		.var-label{position:absolute;top:20px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#FF7F49;font-family:'Bricolage Grotesque';font-size:13px;font-weight:700;padding:6px 20px;border-radius:50px;letter-spacing:1px;text-transform:uppercase;z-index:2;white-space:nowrap;backdrop-filter:blur(10px);border:1px solid rgba(255,127,73,.3)}
+		.container{max-width:1200px;margin:0 auto;padding:0 24px;width:100%}
+
+		/* Shared button styles */
+		.btn-primary{display:inline-flex;align-items:center;gap:8px;background:#FF7F49;color:#fff;font-weight:700;font-size:16px;padding:16px 34px;border-radius:50px;transition:transform .2s,box-shadow .3s;border:none;cursor:pointer}
+		.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,127,73,.4)}
+		.btn-outline{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:700;font-size:16px;padding:15px 32px;border-radius:50px;border:2px solid rgba(255,255,255,.25);transition:all .2s}
+		.btn-outline:hover{border-color:#FF7F49;color:#FF7F49}
+		.btn-dark{display:inline-flex;align-items:center;gap:8px;background:#000;color:#fff;font-weight:700;font-size:16px;padding:16px 34px;border-radius:50px;border:2px solid #000;transition:all .2s}
+		.btn-dark:hover{background:#FF7F49;border-color:#FF7F49}
+
+		/* ======= V1 — Classic split with image ======= */
+		.h1-bg{background:#FFFAF5;color:#000}
+		.h1-layout{display:flex;align-items:center;gap:60px}
+		.h1-text{flex:1}
+		.h1-text .badge{display:inline-block;background:#FFF0E8;color:#FF7F49;font-size:13px;font-weight:700;padding:6px 16px;border-radius:50px;margin-bottom:20px;text-transform:uppercase;letter-spacing:1px}
+		.h1-text h1{font-size:56px;font-weight:800;line-height:1.1;margin-bottom:20px;color:#000}
+		.h1-text h1 span{color:#FF7F49}
+		.h1-text p{font-size:18px;color:#666;line-height:1.7;margin-bottom:30px;max-width:500px}
+		.h1-text .btn-primary{background:#FF7F49}
+		.h1-text .btn-outline{color:#000;border-color:rgba(0,0,0,.2)}
+		.h1-text .btn-outline:hover{border-color:#FF7F49;color:#FF7F49}
+		.h1-img{flex:0 0 420px;position:relative}
+		.h1-img img{width:100%;border-radius:24px}
+		.h1-stat{position:absolute;bottom:-20px;left:-30px;background:#fff;padding:16px 22px;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.1);display:flex;align-items:center;gap:12px}
+		.h1-stat .num{font-family:'Bricolage Grotesque';font-size:32px;font-weight:800;color:#FF7F49}
+		.h1-stat .lbl{font-size:13px;color:#888;line-height:1.3}
+		@media(max-width:991px){.h1-layout{flex-direction:column;text-align:center}.h1-text p{margin:0 auto 30px}.h1-img{flex:none;max-width:360px}.h1-text h1{font-size:38px}}
+
+		/* ======= V2 — Centered bold dark ======= */
+		.h2-bg{background:#0a0a0a}
+		.h2-center{text-align:center;max-width:850px;margin:0 auto}
+		.h2-center h1{font-size:64px;font-weight:800;line-height:1.05;margin-bottom:24px}
+		.h2-center h1 span{background:linear-gradient(135deg,#FF7F49,#FFB347);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+		.h2-center p{font-size:20px;color:rgba(255,255,255,.55);line-height:1.7;margin-bottom:36px;max-width:600px;margin-left:auto;margin-right:auto}
+		.h2-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+		.h2-stats{display:flex;gap:50px;justify-content:center;margin-top:50px}
+		.h2-stat{text-align:center}
+		.h2-stat .num{font-family:'Bricolage Grotesque';font-size:36px;font-weight:800;color:#FF7F49}
+		.h2-stat .lbl{font-size:13px;color:rgba(255,255,255,.4);margin-top:4px}
+		@media(max-width:768px){.h2-center h1{font-size:36px}.h2-stats{gap:24px}.h2-stat .num{font-size:26px}}
+
+		/* ======= V3 — Split with gradient accent ======= */
+		.h3-bg{background:linear-gradient(135deg,#1a1a1a 60%,#FF7F49 60%)}
+		.h3-layout{display:flex;align-items:center;min-height:80vh}
+		.h3-text{flex:1;padding-right:80px}
+		.h3-text h1{font-size:52px;font-weight:800;line-height:1.1;margin-bottom:20px}
+		.h3-text p{font-size:17px;color:rgba(255,255,255,.6);line-height:1.7;margin-bottom:30px;max-width:480px}
+		.h3-right{flex:0 0 40%;display:flex;align-items:center;justify-content:center}
+		.h3-right .big-num{font-family:'Bricolage Grotesque';font-size:180px;font-weight:800;color:rgba(255,255,255,.15);line-height:1}
+		@media(max-width:991px){.h3-bg{background:#1a1a1a}.h3-layout{flex-direction:column;text-align:center}.h3-text{padding:0}.h3-text p{margin:0 auto 30px}.h3-right{display:none}}
+
+		/* ======= V4 — Minimal white with big typography ======= */
+		.h4-bg{background:#fff;color:#000}
+		.h4-center{text-align:center;max-width:900px;margin:0 auto}
+		.h4-center .tag{font-size:13px;text-transform:uppercase;letter-spacing:4px;color:#FF7F49;font-weight:700;margin-bottom:20px;display:block}
+		.h4-center h1{font-size:72px;font-weight:800;line-height:1.0;margin-bottom:24px;color:#000}
+		.h4-center h1 span{font-style:italic;color:#FF7F49}
+		.h4-center p{font-size:19px;color:#888;line-height:1.7;max-width:550px;margin:0 auto 36px}
+		@media(max-width:768px){.h4-center h1{font-size:38px}}
+
+		/* ======= V5 — Asymmetric with floating cards ======= */
+		.h5-bg{background:#111}
+		.h5-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+		.h5-text h1{font-size:50px;font-weight:800;line-height:1.1;margin-bottom:20px}
+		.h5-text h1 span{color:#FF7F49}
+		.h5-text p{font-size:17px;color:rgba(255,255,255,.5);line-height:1.7;margin-bottom:28px}
+		.h5-cards{display:flex;flex-direction:column;gap:16px}
+		.h5-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:22px 24px;display:flex;align-items:center;gap:16px;transition:border-color .3s}
+		.h5-card:hover{border-color:rgba(255,127,73,.4)}
+		.h5-card-icon{width:44px;height:44px;border-radius:10px;background:rgba(255,127,73,.15);color:#FF7F49;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+		.h5-card h4{font-size:16px;font-weight:700;margin-bottom:2px}
+		.h5-card p{font-size:13px;color:rgba(255,255,255,.4);margin:0;line-height:1.5}
+		@media(max-width:991px){.h5-layout{grid-template-columns:1fr}.h5-text h1{font-size:34px}}
+
+		/* ======= V6 — Video/image bg with overlay ======= */
+		.h6-bg{background:url('assets/img/hero/hero-img-1.png') center/cover no-repeat;position:relative}
+		.h6-bg::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.7) 100%)}
+		.h6-content{position:relative;z-index:2;text-align:center;max-width:800px;margin:0 auto}
+		.h6-content h1{font-size:58px;font-weight:800;line-height:1.1;margin-bottom:20px}
+		.h6-content h1 span{color:#FF7F49}
+		.h6-content p{font-size:19px;color:rgba(255,255,255,.6);line-height:1.7;margin-bottom:36px}
+		@media(max-width:768px){.h6-content h1{font-size:34px}}
+
+		/* ======= V7 — Orange hero full ======= */
+		.h7-bg{background:linear-gradient(160deg,#FF7F49,#ff6030)}
+		.h7-layout{display:flex;align-items:center;gap:50px}
+		.h7-text{flex:1}
+		.h7-text h1{font-size:54px;font-weight:800;line-height:1.08;margin-bottom:20px;color:#fff}
+		.h7-text p{font-size:18px;color:rgba(255,255,255,.8);line-height:1.7;margin-bottom:30px}
+		.h7-text .btn-dark{background:#000;color:#fff}
+		.h7-text .btn-dark:hover{background:#fff;color:#FF7F49;border-color:#fff}
+		.h7-text .btn-outline{border-color:rgba(255,255,255,.4)}
+		.h7-text .btn-outline:hover{border-color:#fff;color:#fff}
+		.h7-visual{flex:0 0 380px;text-align:center}
+		.h7-visual .big-text{font-family:'Bricolage Grotesque';font-size:160px;font-weight:800;color:rgba(255,255,255,.15);line-height:1}
+		.h7-visual .sub{font-size:18px;color:rgba(255,255,255,.7);margin-top:-10px}
+		@media(max-width:991px){.h7-layout{flex-direction:column;text-align:center}.h7-visual{flex:none}.h7-visual .big-text{font-size:100px}}
+
+		/* ======= V8 — Two-tone split ======= */
+		.h8-bg{background:#fff;color:#000}
+		.h8-layout{display:grid;grid-template-columns:1fr 1fr;min-height:90vh}
+		.h8-left{display:flex;flex-direction:column;justify-content:center;padding:60px 50px 60px 0}
+		.h8-left h1{font-size:48px;font-weight:800;line-height:1.1;margin-bottom:18px;color:#000}
+		.h8-left h1 span{color:#FF7F49}
+		.h8-left p{font-size:17px;color:#777;line-height:1.7;margin-bottom:28px}
+		.h8-left .btn-primary{background:#FF7F49}
+		.h8-right{background:#FF7F49;display:flex;align-items:center;justify-content:center;border-radius:0 0 0 80px}
+		.h8-right-inner{text-align:center;color:#fff;padding:40px}
+		.h8-right-inner .icon{font-size:60px;margin-bottom:20px;opacity:.7}
+		.h8-right-inner h3{font-size:28px;font-weight:800;margin-bottom:10px}
+		.h8-right-inner p{font-size:15px;opacity:.8;line-height:1.6}
+		@media(max-width:991px){.h8-layout{grid-template-columns:1fr}.h8-left{padding:40px 0;text-align:center}.h8-right{border-radius:20px;margin-top:20px}.h8-left h1{font-size:34px}}
+
+		/* ======= V9 — Brutalist / editorial ======= */
+		.h9-bg{background:#f5f0eb;color:#000}
+		.h9-center{text-align:center;max-width:950px;margin:0 auto}
+		.h9-center h1{font-size:80px;font-weight:800;line-height:.95;margin-bottom:30px;text-transform:uppercase;letter-spacing:-2px}
+		.h9-center h1 span{display:block;color:#FF7F49;font-style:italic;text-transform:none;letter-spacing:0}
+		.h9-center p{font-size:18px;color:#888;line-height:1.7;max-width:500px;margin:0 auto 36px}
+		.h9-line{width:80px;height:4px;background:#FF7F49;margin:0 auto 30px;border-radius:2px}
+		@media(max-width:768px){.h9-center h1{font-size:40px}}
+
+		/* ======= V10 — Glassmorphism dark ======= */
+		.h10-bg{background:radial-gradient(circle at 30% 50%,#2a1500 0%,#0a0a0a 60%)}
+		.h10-layout{display:grid;grid-template-columns:1.3fr 1fr;gap:50px;align-items:center}
+		.h10-text h1{font-size:52px;font-weight:800;line-height:1.08;margin-bottom:20px}
+		.h10-text h1 span{color:#FF7F49}
+		.h10-text p{font-size:17px;color:rgba(255,255,255,.5);line-height:1.7;margin-bottom:30px}
+		.h10-glass{background:rgba(255,255,255,.04);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:40px;text-align:center}
+		.h10-glass .big{font-family:'Bricolage Grotesque';font-size:64px;font-weight:800;color:#FF7F49;line-height:1}
+		.h10-glass .sub{font-size:14px;color:rgba(255,255,255,.4);margin-top:8px;margin-bottom:24px}
+		.h10-glass-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}
+		.h10-glass-item{background:rgba(255,255,255,.04);border-radius:12px;padding:16px;border:1px solid rgba(255,255,255,.06)}
+		.h10-glass-item .val{font-family:'Bricolage Grotesque';font-size:22px;font-weight:800;color:#fff}
+		.h10-glass-item .lbl{font-size:12px;color:rgba(255,255,255,.35)}
+		@media(max-width:991px){.h10-layout{grid-template-columns:1fr}.h10-text h1{font-size:36px}}
+	</style>
+</head>
+<body>
+
+<div class="var-nav">
+	<span>Hero:</span>
+	<a href="#h1">1</a><a href="#h2">2</a><a href="#h3">3</a><a href="#h4">4</a><a href="#h5">5</a>
+	<a href="#h6">6</a><a href="#h7">7</a><a href="#h8">8</a><a href="#h9">9</a><a href="#h10">10</a>
+</div>
+
+<!-- ===== HERO 1 — Classic split ===== -->
+<section class="hero-section h1-bg" id="h1">
+	<div class="var-label">Hero 1 — Split clásico con imagen</div>
+	<div class="container">
+		<div class="h1-layout">
+			<div class="h1-text">
+				<div class="badge">Agencia SEO Local Madrid</div>
+				<h1>Consigue más clientes a través de <span>Google Maps</span></h1>
+				<p>3 de cada 4 clientes buscan negocios locales en Google antes de comprar. Si no apareces, pierdes ventas cada día.</p>
+				<div style="display:flex;gap:12px;flex-wrap:wrap">
+					<a href="#" class="btn-primary">Quiero más clientes <i class="bi bi-arrow-right"></i></a>
+					<a href="#" class="btn-outline" style="color:#000;border-color:rgba(0,0,0,.2)">Ver cómo funciona</a>
+				</div>
+			</div>
+			<div class="h1-img">
+				<img src="assets/img/hero/hero-img-1.png" alt="SEO Local">
+				<div class="h1-stat">
+					<div class="num">4.9</div>
+					<div class="lbl">Estrellas<br>en Google</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- ===== HERO 2 — Centered bold dark ===== -->
+<section class="hero-section h2-bg" id="h2">
+	<div class="var-label">Hero 2 — Centrado dark con gradiente</div>
+	<div class="container">
+		<div class="h2-center">
+			<h1>Consigue más clientes a través de <span>Google Maps</span></h1>
+			<p>3 de cada 4 clientes buscan negocios locales en Google antes de comprar. Si no apareces en los primeros resultados, pierdes ventas todos los días.</p>
+			<div class="h2-btns">
+				<a href="#" class="btn-primary">Quiero más clientes <i class="bi bi-arrow-right"></i></a>
+				<a href="#" class="btn-outline">Ver cómo funciona</a>
+			</div>
+			<div class="h2-stats">
+				<div class="h2-stat"><div class="num">60+</div><div class="lbl">Negocios</div></div>
+				<div class="h2-stat"><div class="num">9+</div><div class="lbl">Años</div></div>
+				<div class="h2-stat"><div class="num">100+</div><div class="lbl">Clientes</div></div>
+				<div class="h2-stat"><div class="num">4.9</div><div class="lbl">Google</div></div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- ===== HERO 3 — Diagonal gradient ===== -->
+<section class="hero-section h3-bg" id="h3">
+	<div class="var-label">Hero 3 — Gradiente diagonal</div>
+	<div class="container">
+		<div class="h3-layout">
+			<div class="h3-text">
+				<h1>Tu negocio en el Top 3 de Google Maps</h1>
+				<p>Si tu competencia aparece antes que tú, se está llevando a tus clientes. Nosotros lo cambiamos.</p>
+				<div style="display:flex;gap:12px;flex-wrap:wrap">
+					<a href="#" class="btn-primary">Empezar ahora <i class="bi bi-arrow-right"></i></a>
+					<a href="#" class="btn-outline">Saber más</a>
+				</div>
+			</div>
+			<div class="h3-right">
+				<div class="big-num">TOP<br>3</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- ===== HERO 4 — Minimal white big type ===== -->
+<section class="hero-section h4-bg" id="h4">
+	<div class="var-label">Hero 4 — Minimalista blanco</div>
+	<div class="container">
+		<div class="h4-center">
+			<span class="tag">Agencia SEO Local · Madrid</span>
+			<h1>Más clientes.<br><span>Más ventas.</span><br>Más visibilidad.</h1>
+			<p>Posicionamos tu negocio en Google Maps para que los clientes te encuentren antes que a tu competencia.</p>
+			<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+				<a href="#" class="btn-primary">Quiero más clientes <i class="bi bi-arrow-right"></i></a>
+				<a href="#" class="btn-outline" style="color:#000;border-color:rgba(0,0,0,.15)">694 262 526 <i class="bi bi-telephone"></i></a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- ===== HERO 5 — Asymmetric with cards ===== -->
+<section class="hero-section h5-bg" id="h5">
+	<div class="var-label">Hero 5 — Asimétrico con mini-cards</div>
+	<div class="container">
+		<div class="h5-layout">
+			<div class="h5-text">
+				<h1>Consigue más clientes a través de <span>Google Maps</span></h1>
+				<p>3 de cada 4 clientes buscan negocios locales en Google. Posiciónate donde buscan.</p>
+				<a href="#" class="btn-primary">Quiero más clientes <i class="bi bi-arrow-right"></i></a>
+			</div>
+			<div class="h5-cards">
+				<div class="h5-card">
+					<div class="h5-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+					<div><h4>SEO Local</h4><p>Top 3 en Google Maps</p></div>
+				</div>
+				<div class="h5-card">
+					<div class="h5-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+					<div><h4>Reputación</h4><p>Más reseñas positivas</p></div>
+				</div>
+				<div class="h5-card">
+					<div class="h5-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+					<div><h4>SEO Web</h4><p>Primeras posiciones</p></div>
+				</div>
+				<div class="h5-card">
+					<div class="h5-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+					<div><h4>Diseño Web</h4><p>Webs que convierten</p></div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- ===== HERO 6 — Image overlay ===== -->
+<section class="hero-section h6-bg" id="h6">
+	<div class="var-label">Hero 6 — Imagen con overlay oscuro</div>
+	<div class="container">
+		<div class="h6-content">
+			<h1>Domina <span>Google Maps</span> en tu ciudad</h1>
+			<p>Desde 2016 posicionando negocios locales en las primeras posiciones. Más de 100 clientes satisfechos lo confirman.</p>
+			<div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+				<a href="#" class="btn-primary">Contactar ahora <i class="bi bi-arrow-right"></i></a>
+				<a href="#" class="btn-outline">Ver casos de éxito</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- ===== HERO 7 — Full orange ===== -->
+<section class="hero-section h7-bg" id="h7">
+	<div class="var-label">Hero 7 — Naranja completo</div>
+	<div class="container">
+		<div class="h7-layout">
+			<div class="h7-text">
+				<h1>Tu negocio merece estar en el Top 3 de Google</h1>
+				<p>El 85% de los clics van al Local Pack. Si no estás ahí, tu competencia se lleva tus clientes.</p>
+				<div style="display:flex;gap:12px;flex-wrap:wrap">
+					<a href="#" class="btn-dark">Quiero más clientes <i class="bi bi-arrow-right"></i></a>
+					<a href="#" class="btn-outline">694 262 526</a>
+				</div>
+			</div>
+			<div class="h7-visual">
+				<div class="big-text">85%</div>
+				<div class="sub">de los clics van al Top 3</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- ===== HERO 8 — Two-tone split ===== -->
+<section class="hero-section h8-bg" id="h8">
+	<div class="var-label">Hero 8 — Dos tonos split</div>
+	<div class="container">
+		<div class="h8-layout">
+			<div class="h8-left">
+				<h1>Consigue más clientes con <span>SEO Local</span></h1>
+				<p>Posicionamos tu negocio en Google Maps para que los clientes de tu zona te encuentren primero.</p>
+				<div style="display:flex;gap:12px;flex-wrap:wrap">
+					<a href="#" class="btn-primary">Empezar ahora <i class="bi bi-arrow-right"></i></a>
+				</div>
+			</div>
+			<div class="h8-right">
+				<div class="h8-right-inner">
+					<div class="icon"><i class="bi bi-geo-alt-fill"></i></div>
+					<h3>Madrid</h3>
+					<p>Especializados en posicionar negocios locales en la Comunidad de Madrid</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- ===== HERO 9 — Brutalist editorial ===== -->
+<section class="hero-section h9-bg" id="h9">
+	<div class="var-label">Hero 9 — Editorial / brutalist</div>
+	<div class="container">
+		<div class="h9-center">
+			<h1>MÁS CLIENTES<br><span>Google Maps</span></h1>
+			<div class="h9-line"></div>
+			<p>3 de cada 4 clientes buscan negocios locales en Google antes de comprar. Nosotros te ponemos delante.</p>
+			<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+				<a href="#" class="btn-primary" style="background:#000">Contactar <i class="bi bi-arrow-right"></i></a>
+				<a href="#" class="btn-outline" style="color:#000;border-color:rgba(0,0,0,.2)">Ver servicios</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- ===== HERO 10 — Glass dark ===== -->
+<section class="hero-section h10-bg" id="h10">
+	<div class="var-label">Hero 10 — Glass dark premium</div>
+	<div class="container">
+		<div class="h10-layout">
+			<div class="h10-text">
+				<h1>Posiciona tu negocio en <span>Google Maps</span></h1>
+				<p>Desde 2016 ayudando a negocios locales a dominar las búsquedas en su zona. Sin tecnicismos, con resultados.</p>
+				<div style="display:flex;gap:12px;flex-wrap:wrap">
+					<a href="#" class="btn-primary">Quiero más clientes <i class="bi bi-arrow-right"></i></a>
+					<a href="#" class="btn-outline">Ver casos de éxito</a>
+				</div>
+			</div>
+			<div class="h10-glass">
+				<div class="big">4.9</div>
+				<div class="sub">Valoración media en Google</div>
+				<div class="h10-glass-row">
+					<div class="h10-glass-item"><div class="val">60+</div><div class="lbl">Negocios</div></div>
+					<div class="h10-glass-item"><div class="val">9+</div><div class="lbl">Años</div></div>
+					<div class="h10-glass-item"><div class="val">100+</div><div class="lbl">Clientes</div></div>
+					<div class="h10-glass-item"><div class="val">85%</div><div class="lbl">Clics al Top 3</div></div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<div style="height:100px"></div>
+
+<script>
+const sections=document.querySelectorAll('.hero-section'),navLinks=document.querySelectorAll('.var-nav a');
+window.addEventListener('scroll',()=>{let c='';sections.forEach(s=>{if(window.scrollY>=s.offsetTop-120)c=s.id});navLinks.forEach(l=>{l.classList.toggle('active',l.getAttribute('href')==='#'+c)})});
+</script>
+</body>
+</html>

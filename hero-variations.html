@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html class="no-js" lang="es">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="x-ua-compatible" content="ie=edge">
+	<title>Hero Variations — Local Ranking</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" href="assets/img/favicon.png">
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap" rel="stylesheet">
+	<style>
+		h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6,
+		.main-title, .title, .pf-title, .chose-title, .service-title,
+		.plan-title, .blog-title, .widget-title, .offset-title,
+		.lr-card-title,
+		.lr-services .text-center h2,
+		.compact-stats-bar .stat-number {
+			font-family: "Bricolage Grotesque", "GeneralSans-Bold", sans-serif !important;
+		}
+	</style>
+
+	<link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+	<link rel="stylesheet" href="assets/css/general-sans.css" />
+	<link rel="stylesheet" href="assets/fonts/bootstrap-icons.css" />
+	<link rel="stylesheet" href="assets/css/animate.min.css" />
+	<link rel="stylesheet" href="assets/css/slick.css" />
+	<link rel="stylesheet" href="assets/css/magnific-popup.css" />
+	<link rel="stylesheet" href="assets/css/aos.css" />
+	<link rel="stylesheet" href="assets/css/spacing.css" />
+	<link rel="stylesheet" href="assets/css/main.css" />
+
+	<style>
+		/* ---- Variation selector bar ---- */
+		.variation-nav {
+			position: fixed;
+			top: 0; left: 0; right: 0;
+			z-index: 9999;
+			background: #111;
+			padding: 14px 24px;
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			overflow-x: auto;
+			box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+		}
+		.variation-nav span {
+			color: #aaa;
+			font-family: "Bricolage Grotesque", sans-serif;
+			font-size: 14px;
+			font-weight: 700;
+			white-space: nowrap;
+			margin-right: 6px;
+		}
+		.variation-nav a {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			min-width: 38px;
+			height: 38px;
+			border-radius: 10px;
+			background: #222;
+			color: #fff;
+			font-family: "Bricolage Grotesque", sans-serif;
+			font-size: 14px;
+			font-weight: 700;
+			text-decoration: none;
+			border: 2px solid transparent;
+			transition: all 0.2s ease;
+			padding: 0 12px;
+			white-space: nowrap;
+		}
+		.variation-nav a:hover,
+		.variation-nav a.active {
+			background: #FF7F49;
+			border-color: #FF7F49;
+			color: #fff;
+		}
+
+		/* ---- Hero image overrides ---- */
+		.hero-variation {
+			scroll-margin-top: 70px;
+		}
+		.hero-variation .hero-img {
+			position: relative;
+		}
+		.hero-variation .hero-img .main-img {
+			width: 100%;
+			max-width: 520px;
+			border-radius: 20px;
+			object-fit: cover;
+			aspect-ratio: 4/3;
+			box-shadow: 0 20px 60px rgba(0,0,0,0.15), 0 4px 16px rgba(255,127,73,0.1);
+		}
+
+		/* Variation label */
+		.variation-label {
+			position: absolute;
+			top: -48px;
+			left: 0;
+			background: #FF7F49;
+			color: #fff;
+			font-family: "Bricolage Grotesque", sans-serif;
+			font-size: 15px;
+			font-weight: 700;
+			padding: 6px 18px;
+			border-radius: 8px;
+			z-index: 10;
+			letter-spacing: 0.5px;
+		}
+
+		/* Divider between variations */
+		.variation-divider {
+			border: none;
+			border-top: 2px dashed #e0e0e0;
+			margin: 0;
+		}
+
+		/* hide original shape decorations for cleaner look */
+		.hero-variation .shape-5 { display: none !important; }
+
+		/* Creative image treatments per variation */
+		.hero-variation .hero-img .img-wrapper {
+			position: relative;
+			display: inline-block;
+		}
+		.hero-variation .hero-img .img-wrapper::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			border-radius: 20px;
+			pointer-events: none;
+		}
+
+		/* Subtle overlay on images for brand cohesion */
+		.img-treat-warm .img-wrapper::after {
+			background: linear-gradient(135deg, rgba(255,127,73,0.08) 0%, rgba(255,127,73,0.02) 100%);
+		}
+	</style>
+</head>
+
+<body>
+	<div class="main-page-wrapper">
+
+		<!-- Navigation bar -->
+		<nav class="variation-nav">
+			<span>Variaciones:</span>
+			<a href="#v1">1 — Dashboard</a>
+			<a href="#v2">2 — Mapa</a>
+			<a href="#v3">3 — Cohete</a>
+			<a href="#v4">4 — Analytics</a>
+			<a href="#v5">5 — Teclado</a>
+			<a href="#v6">6 — Skyline</a>
+			<a href="#v7">7 — Estrategia</a>
+			<a href="#v8">8 — Monitor</a>
+			<a href="#v9">9 — Buscador</a>
+			<a href="#v10">10 — Data</a>
+		</nav>
+
+		<!-- ========== VARIATION 1 — Dashboard / Analytics Screen ========== -->
+		<section class="theme-banner-one hero-variation img-treat-warm" id="v1" style="margin-top:66px;">
+			<div class="ht-slider-item">
+				<div class="ht-slider-wrapper">
+					<div class="container-fluid">
+						<div class="row align-items-center">
+							<div class="col-xl-7">
+								<div class="variation-label">Variación 1 — Dashboard Analytics</div>
+								<h1 class="main-title">
+									Consigue más clientes a través de <span class="highlight-text">Google Maps</span>
+								</h1>
+								<p>3 de cada 4 clientes buscan negocios locales en Google antes de comprar. Si no apareces en los primeros resultados, pierdes ventas todos los días.</p>
+								<div class="d-md-flex align-items-center">
+									<a href="#" class="ht-btn bs-style">Quiero más clientes</a>
+									<a href="#" class="ht-btn bstyle-2">Ver cómo funciona <span class="icon ms-md-5 ms-3"><i class="bi bi-arrow-up-right"></i></span></a>
+								</div>
+							</div>
+							<div class="col-xl-5">
+								<div class="hero-img">
+									<div class="img-wrapper">
+										<img class="main-img" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop" alt="Dashboard de analytics y métricas SEO">
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<hr class="variation-divider">
+
+		<!-- ========== VARIATION 2 — Mapa / Ubicación digital ========== -->
+		<section class="theme-banner-one hero-variation img-treat-warm" id="v2">
+			<div class="ht-slider-item">
+				<div class="ht-slider-wrapper">
+					<div class="container-fluid">
+						<div class="row align-items-center">
+							<div class="col-xl-7">
+								<div class="variation-label">Variación 2 — Mapa Digital</div>
+								<h1 class="main-title">
+									Consigue más clientes a través de <span class="highlight-text">Google Maps</span>
+								</h1>
+								<p>3 de cada 4 clientes buscan negocios locales en Google antes de comprar. Si no apareces en los primeros resultados, pierdes ventas todos los días.</p>
+								<div class="d-md-flex align-items-center">
+									<a href="#" class="ht-btn bs-style">Quiero más clientes</a>
+									<a href="#" class="ht-btn bstyle-2">Ver cómo funciona <span class="icon ms-md-5 ms-3"><i class="bi bi-arrow-up-right"></i></span></a>
+								</div>
+							</div>
+							<div class="col-xl-5">
+								<div class="hero-img">
+									<div class="img-wrapper">
+										<img class="main-img" src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800&h=600&fit=crop" alt="Mapa digital con marcadores de ubicación">
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<hr class="variation-divider">
+
+		<!-- ========== VARIATION 3 — Cohete / Crecimiento ========== -->
+		<section class="theme-banner-one hero-variation img-treat-warm" id="v3">
+			<div class="ht-slider-item">
+				<div class="ht-slider-wrapper">
+					<div class="container-fluid">
+						<div class="row align-items-center">
+							<div class="col-xl-7">
+								<div class="variation-label">Variación 3 — Cohete / Crecimiento</div>
+								<h1 class="main-title">
+									Consigue más clientes a través de <span class="highlight-text">Google Maps</span>
+								</h1>
+								<p>3 de cada 4 clientes buscan negocios locales en Google antes de comprar. Si no apareces en los primeros resultados, pierdes ventas todos los días.</p>
+								<div class="d-md-flex align-items-center">
+									<a href="#" class="ht-btn bs-style">Quiero más clientes</a>
+									<a href="#" class="ht-btn bstyle-2">Ver cómo funciona <span class="icon ms-md-5 ms-3"><i class="bi bi-arrow-up-right"></i></span></a>
+								</div>
+							</div>
+							<div class="col-xl-5">
+								<div class="hero-img">
+									<div class="img-wrapper">
+										<img class="main-img" src="https://images.unsplash.com/photo-1517976487492-5750f3195933?w=800&h=600&fit=crop" alt="Cohete despegando - crecimiento">
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<hr class="variation-divider">
+
+		<!-- ========== VARIATION 4 — Gráficos / Resultados ========== -->
+		<section class="theme-banner-one hero-variation img-treat-warm" id="v4">
+			<div class="ht-slider-item">
+				<div class="ht-slider-wrapper">
+					<div class="container-fluid">
+						<div class="row align-items-center">
+							<div class="col-xl-7">
+								<div class="variation-label">Variación 4 — Gráficos / Resultados</div>
+								<h1 class="main-title">
+									Consigue más clientes a través de <span class="highlight-text">Google Maps</span>
+								</h1>
+								<p>3 de cada 4 clientes buscan negocios locales en Google antes de comprar. Si no apareces en los primeros resultados, pierdes ventas todos los días.</p>
+								<div class="d-md-flex align-items-center">
+									<a href="#" class="ht-btn bs-style">Quiero más clientes</a>
+									<a href="#" class="ht-btn bstyle-2">Ver cómo funciona <span class="icon ms-md-5 ms-3"><i class="bi bi-arrow-up-right"></i></span></a>
+								</div>
+							</div>
+							<div class="col-xl-5">
+								<div class="hero-img">
+									<div class="img-wrapper">
+										<img class="main-img" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop" alt="Pantalla con gráficos de analytics">
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<hr class="variation-divider">
+
+		<!-- ========== VARIATION 5 — Teclado / Workspace tech ========== -->
+		<section class="theme-banner-one hero-variation img-treat-warm" id="v5">
+			<div class="ht-slider-item">
+				<div class="ht-slider-wrapper">
+					<div class="container-fluid">
+						<div class="row align-items-center">
+							<div class="col-xl-7">
+								<div class="variation-label">Variación 5 — Workspace Tech</div>
+								<h1 class="main-title">
+									Consigue más clientes a través de <span class="highlight-text">Google Maps</span>
+								</h1>
+								<p>3 de cada 4 clientes buscan negocios locales en Google antes de comprar. Si no apareces en los primeros resultados, pierdes ventas todos los días.</p>
+								<div class="d-md-flex align-items-center">
+									<a href="#" class="ht-btn bs-style">Quiero más clientes</a>
+									<a href="#" class="ht-btn bstyle-2">Ver cómo funciona <span class="icon ms-md-5 ms-3"><i class="bi bi-arrow-up-right"></i></span></a>
+								</div>
+							</div>
+							<div class="col-xl-5">
+								<div class="hero-img">
+									<div class="img-wrapper">
+										<img class="main-img" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=600&fit=crop" alt="Portátil con código y desarrollo web">
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<hr class="variation-divider">
+
+		<!-- ========== VARIATION 6 — Skyline Madrid / Ciudad ========== -->
+		<section class="theme-banner-one hero-variation img-treat-warm" id="v6">
+			<div class="ht-slider-item">
+				<div class="ht-slider-wrapper">
+					<div class="container-fluid">
+						<div class="row align-items-center">
+							<div class="col-xl-7">
+								<div class="variation-label">Variación 6 — Skyline Ciudad</div>
+								<h1 class="main-title">
+									Consigue más clientes a través de <span class="highlight-text">Google Maps</span>
+								</h1>
+								<p>3 de cada 4 clientes buscan negocios locales en Google antes de comprar. Si no apareces en los primeros resultados, pierdes ventas todos los días.</p>
+								<div class="d-md-flex align-items-center">
+									<a href="#" class="ht-btn bs-style">Quiero más clientes</a>
+									<a href="#" class="ht-btn bstyle-2">Ver cómo funciona <span class="icon ms-md-5 ms-3"><i class="bi bi-arrow-up-right"></i></span></a>
+								</div>
+							</div>
+							<div class="col-xl-5">
+								<div class="hero-img">
+									<div class="img-wrapper">
+										<img class="main-img" src="https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=800&h=600&fit=crop" alt="Skyline de Madrid al atardecer">
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<hr class="variation-divider">
+
+		<!-- ========== VARIATION 7 — Estrategia / Piezas / Ajedrez ========== -->
+		<section class="theme-banner-one hero-variation img-treat-warm" id="v7">
+			<div class="ht-slider-item">
+				<div class="ht-slider-wrapper">
+					<div class="container-fluid">
+						<div class="row align-items-center">
+							<div class="col-xl-7">
+								<div class="variation-label">Variación 7 — Estrategia</div>
+								<h1 class="main-title">
+									Consigue más clientes a través de <span class="highlight-text">Google Maps</span>
+								</h1>
+								<p>3 de cada 4 clientes buscan negocios locales en Google antes de comprar. Si no apareces en los primeros resultados, pierdes ventas todos los días.</p>
+								<div class="d-md-flex align-items-center">
+									<a href="#" class="ht-btn bs-style">Quiero más clientes</a>
+									<a href="#" class="ht-btn bstyle-2">Ver cómo funciona <span class="icon ms-md-5 ms-3"><i class="bi bi-arrow-up-right"></i></span></a>
+								</div>
+							</div>
+							<div class="col-xl-5">
+								<div class="hero-img">
+									<div class="img-wrapper">
+										<img class="main-img" src="https://images.unsplash.com/photo-1529699211952-734e80c4d42b?w=800&h=600&fit=crop" alt="Piezas de ajedrez - estrategia">
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<hr class="variation-divider">
+
+		<!-- ========== VARIATION 8 — Monitor con datos / Pantalla ========== -->
+		<section class="theme-banner-one hero-variation img-treat-warm" id="v8">
+			<div class="ht-slider-item">
+				<div class="ht-slider-wrapper">
+					<div class="container-fluid">
+						<div class="row align-items-center">
+							<div class="col-xl-7">
+								<div class="variation-label">Variación 8 — Monitor con Datos</div>
+								<h1 class="main-title">
+									Consigue más clientes a través de <span class="highlight-text">Google Maps</span>
+								</h1>
+								<p>3 de cada 4 clientes buscan negocios locales en Google antes de comprar. Si no apareces en los primeros resultados, pierdes ventas todos los días.</p>
+								<div class="d-md-flex align-items-center">
+									<a href="#" class="ht-btn bs-style">Quiero más clientes</a>
+									<a href="#" class="ht-btn bstyle-2">Ver cómo funciona <span class="icon ms-md-5 ms-3"><i class="bi bi-arrow-up-right"></i></span></a>
+								</div>
+							</div>
+							<div class="col-xl-5">
+								<div class="hero-img">
+									<div class="img-wrapper">
+										<img class="main-img" src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800&h=600&fit=crop" alt="Monitor con dashboard de datos">
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<hr class="variation-divider">
+
+		<!-- ========== VARIATION 9 — Lupa / Búsqueda ========== -->
+		<section class="theme-banner-one hero-variation img-treat-warm" id="v9">
+			<div class="ht-slider-item">
+				<div class="ht-slider-wrapper">
+					<div class="container-fluid">
+						<div class="row align-items-center">
+							<div class="col-xl-7">
+								<div class="variation-label">Variación 9 — Búsqueda / Lupa</div>
+								<h1 class="main-title">
+									Consigue más clientes a través de <span class="highlight-text">Google Maps</span>
+								</h1>
+								<p>3 de cada 4 clientes buscan negocios locales en Google antes de comprar. Si no apareces en los primeros resultados, pierdes ventas todos los días.</p>
+								<div class="d-md-flex align-items-center">
+									<a href="#" class="ht-btn bs-style">Quiero más clientes</a>
+									<a href="#" class="ht-btn bstyle-2">Ver cómo funciona <span class="icon ms-md-5 ms-3"><i class="bi bi-arrow-up-right"></i></span></a>
+								</div>
+							</div>
+							<div class="col-xl-5">
+								<div class="hero-img">
+									<div class="img-wrapper">
+										<img class="main-img" src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=800&h=600&fit=crop" alt="Pantalla con código - búsqueda digital">
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<hr class="variation-divider">
+
+		<!-- ========== VARIATION 10 — Red de datos / Conexiones ========== -->
+		<section class="theme-banner-one hero-variation img-treat-warm" id="v10">
+			<div class="ht-slider-item">
+				<div class="ht-slider-wrapper">
+					<div class="container-fluid">
+						<div class="row align-items-center">
+							<div class="col-xl-7">
+								<div class="variation-label">Variación 10 — Red de Datos</div>
+								<h1 class="main-title">
+									Consigue más clientes a través de <span class="highlight-text">Google Maps</span>
+								</h1>
+								<p>3 de cada 4 clientes buscan negocios locales en Google antes de comprar. Si no apareces en los primeros resultados, pierdes ventas todos los días.</p>
+								<div class="d-md-flex align-items-center">
+									<a href="#" class="ht-btn bs-style">Quiero más clientes</a>
+									<a href="#" class="ht-btn bstyle-2">Ver cómo funciona <span class="icon ms-md-5 ms-3"><i class="bi bi-arrow-up-right"></i></span></a>
+								</div>
+							</div>
+							<div class="col-xl-5">
+								<div class="hero-img">
+									<div class="img-wrapper">
+										<img class="main-img" src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=600&fit=crop" alt="Red de datos y conexiones digitales">
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+	</div>
+
+	<script>
+		// Highlight active nav link on scroll
+		const sections = document.querySelectorAll('.hero-variation');
+		const navLinks = document.querySelectorAll('.variation-nav a');
+
+		const observer = new IntersectionObserver((entries) => {
+			entries.forEach(entry => {
+				if (entry.isIntersecting) {
+					navLinks.forEach(link => link.classList.remove('active'));
+					const activeLink = document.querySelector(`.variation-nav a[href="#${entry.target.id}"]`);
+					if (activeLink) activeLink.classList.add('active');
+				}
+			});
+		}, { threshold: 0.4 });
+
+		sections.forEach(section => observer.observe(section));
+	</script>
+</body>
+</html>
